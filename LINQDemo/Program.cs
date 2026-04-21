@@ -1,6 +1,4 @@
-﻿using LINQDemo.BeforeLINQ;
-
-namespace LINQDemo
+﻿namespace LINQDemo
 {
     internal class Program
     {
@@ -358,6 +356,454 @@ namespace LINQDemo
             // 3- If Index in range => Return the Element
             #endregion
 
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Deferred Execution vs Immediate Execution
+            // All LINQ Methods => Deferred Execution => Not Executed until we iterate over the result or Casting
+            // Expect Single Object
+
+            //var q43 = employees.Where(e => e.DeptId == 1);
+
+            //var emp1 = new Employee
+            //{
+            //    Id = 11,
+            //    Name = "A",
+            //    Salary = 5000,
+            //    Age = 1,
+            //    DeptId = 1,
+            //};
+            //employees.Add(emp1);
+
+            //foreach (var item in q43) // Execute Here
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //var q44 = employees.Where(e => e.DeptId == 1).ToList(); // Immediate Execution => Execute Here
+
+            //var emp2 = new Employee
+            //{
+            //    Id = 11,
+            //    Name = "A",
+            //    Salary = 5000,
+            //    Age = 1,
+            //    DeptId = 1,
+            //};
+            //employees.Add(emp2);
+
+            //foreach (var item in q44)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Select Top and Paging
+            //// Take
+            //// TakeLast
+            //// TakeWhile
+            //// Skip
+            //// SkipLast
+            //// SkipWhile
+
+            //var q45 = employees.Take(3);
+            //var q46 = employees.Take(300);
+
+            //var q47 = employees.TakeLast(3);
+            //var q48 = employees.TakeLast(300);
+
+            //var q49 = employees.Skip(2);
+            //var q50 = employees.Skip(2).Skip(2);
+
+            //var q51 = employees.Skip(2).Take(2);
+            //var q52 = employees.SkipLast(3);
+
+            //var q53 = employees.TakeWhile(e => e.DeptId == 1);
+            //var q54 = employees.TakeWhile(e => e.DeptId == 2);
+
+            //var q55 = employees.SkipWhile(e => e.DeptId == 1);
+            //var q56 = employees.SkipWhile(e => e.DeptId == 2);
+
+            //// Take with Range
+            //Range range = new Range(2, 6);
+            //var q57 = employees.Take(range);
+
+            //var q58 = employees.Take(2..6);
+
+            //foreach (var item in q58)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region All and Any
+            //List<int> ints2 = new List<int> { 1, 2, 3, 4, 5 };
+            //var q59 = ints2.All(i => i % 2 == 0);
+            //var q60 = ints2.Any(i => i % 2 == 0);
+            //Console.WriteLine(q59);
+            //Console.WriteLine(q60);
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Distinct
+            //List<int> ints3 = new List<int> { 1, 1, 2, 2, 2, 3, 4, 5 };
+            //var q61 = ints3.Distinct();
+
+            //foreach (var item in q61)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Distinct and DistinctBy Employee
+            //var emps = new List<Employee>()
+            //{
+            //    new Employee { Id = 1, Name = "Ahmed", Age = 26 , Salary = 1234, DeptId = 1 },
+            //    new Employee { Id = 2, Name = "Mohamed", Age = 36 , Salary = 2234, DeptId = 2 },
+            //    new Employee { Id = 3, Name = "Sara", Age = 46 , Salary = 4234, DeptId = 3 },
+            //    new Employee { Id = 4, Name = "Omar", Age = 25 , Salary = 5234, DeptId = 4 },
+            //    new Employee { Id = 5, Name = "Ali", Age = 23 , Salary = 6234, DeptId = 1 },
+            //    new Employee { Id = 6, Name = "Mai", Age = 36 , Salary = 7234, DeptId = 2 },
+            //    new Employee { Id = 7, Name = "Ramy", Age = 49 , Salary = 8234, DeptId = 3 },
+            //    new Employee { Id = 8, Name = "Hamada", Age = 18 , Salary = 9234, DeptId = 4 },
+            //    new Employee { Id = 9, Name = "Hatem", Age = 26 , Salary = 10234, DeptId = 1 },
+            //    new Employee { Id = 10, Name = "Osama", Age = 25 , Salary = 17234, DeptId = 2 },
+            //    new Employee { Id = 10, Name = "Osama", Age = 25 , Salary = 17234, DeptId = 2 },
+            //    new Employee { Id = 10, Name = "Osama", Age = 25 , Salary = 17234, DeptId = 2 },
+            //    new Employee { Id = 10, Name = "Osama", Age = 25 , Salary = 17234, DeptId = 2 },
+            //};
+
+            //var q62 = emps.Distinct(); // XXXX
+
+            //var q63 = emps.Distinct(new EmpComp());
+
+            //var q64 = emps.DistinctBy(e => e.Id);
+
+            //foreach (var item in q64)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Projection => Select Columns
+            //var q65 = employees
+            //    .Where(e => e.DeptId == 1)
+            //    .Select(e => e.Name);
+
+            //var q66 = from e in employees
+            //          where e.DeptId == 1
+            //          select e.Name;
+
+            ////var q67_1 = from e in employees
+            ////          where e.DeptId == 1
+            ////          select e.Name && e.Age; // XXXX
+
+            //var q67 = from e in employees
+            //          where e.DeptId == 1
+            //          select new Employee
+            //          {
+            //              Id = e.Id,
+            //              Name = e.Name,
+            //          };
+
+            //var q68 = employees
+            // .Where(e => e.DeptId == 1)
+            // .Select(e => new Employee { Id = e.Id, Name = e.Name, Salary = e.Salary });
+
+            //var q69 = employees
+            // .Where(e => e.DeptId == 1)
+            // .Select(e => new { SSN = e.Id, Name = e.Name });
+
+            //var q70 = employees
+            //.Where(e => e.DeptId == 1)
+            //.Select(e => new { SSN = e.Id, FullName = e.Name });
+
+            //var q71 = employees
+            //.Where(e => e.DeptId == 1)
+            //.Select(e => new { SSN = e.Id, FullName = e.Name })
+            //.OrderBy(e=>e.SSN);
+
+            //foreach (var item in q70)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Join [Query Syntax]
+            //// Select All Employees With Department Name
+            //var q72 = from e in employees
+            //          join d in departments
+            //          on e.DeptId equals d.DeptId
+            //          select new
+            //          {
+            //              EmployeeId = e.Id,
+            //              EmployeeName = e.Name,
+            //              EmployeeAge = e.Age,
+            //              Department = d.DeptName
+            //          };
+
+            //var q73 = from e in employees
+            //          join d in departments
+            //          on e.DeptId equals d.DeptId
+            //          select new
+            //          {
+            //              Employee = e,
+            //              Department = d.DeptName
+            //          };
+
+            //foreach (var item in q73)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Join [Method Syntax]
+            ////public static IEnumerable<TResult> Join<TOuter, TInner, TKey, TResult>
+            ////(this IEnumerable<TOuter> outer,
+            ////(this IEnumerable<Employee> outer,
+
+            ////IEnumerable<TInner> inner,
+            ////IEnumerable<Department> inner,
+
+            ////Func<TOuter, TKey> outerKeySelector,
+            ////Func<Employee, DeptId> outerKeySelector,
+
+            ////Func<Department, DeptId> innerKeySelector,
+            ////Func<TOuter, TInner, TResult> resultSelector) =>
+
+            ////Func<Employee, Department, TResult> resultSelector) =>
+            ////Join(outer, inner, outerKeySelector, innerKeySelector, resultSelector, comparer: null);
+            //var q74 = employees.Join(
+            //    departments,
+            //    e => e.DeptId,
+            //    d => d.DeptId,
+            //    (e, d) => new { Employee = e, Department = d.DeptName }
+            //    );
+
+            ////Func<TOuter, TKey> outerKeySelector,
+            ////Func<Employee, DeptId> outerKeySelector,
+            //// e => e.DeptId,
+            //// (e) => {  return e.DeptId; }
+
+            //var q75 = departments.Join(
+            //    employees,
+            //    d => d.DeptId,
+            //    e => e.DeptId,
+            //    (d, e) => new { Employee = e, Department = d.DeptName });
+
+            //foreach (var item in q74)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Min, Max, Count, Avg, Sum
+            //var q76 = employees.Min(e => e.Salary);
+            //var q77 = employees.Max(e => e.Salary);
+            //var q78 = employees.Count(e=>e.Salary > 5000);
+            //var q79 = employees.Average(e => e.Salary);
+            //var q80 = employees.Sum(e => e.Salary);
+
+            //Console.WriteLine(q76);
+            //Console.WriteLine(q77);
+            //Console.WriteLine(q78);
+            //Console.WriteLine(q79);
+            //Console.WriteLine(q80);
+
+            //var q81 = employees.Where(e => e.Salary > employees.Average(e => e.Salary));
+            //var q82 = employees.Where(e => e.Salary > q76);
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region OfType
+            //List<User> users = new List<User>
+            //{
+            //    new Male { Id = 1, Name = "Ahmed"},
+            //    new Male { Id = 2, Name = "Mohamed"},
+            //    new Female { Id = 3, Name = "Sara"},
+            //    new Female { Id = 4, Name = "Mai"},
+            //};
+
+            //var q83 = users.OfType<Male>();
+            //var q84 = users.OfType<Female>();
+
+            //foreach (var item in q84)
+            //{
+            //    Console.WriteLine(item.Name);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Concat, Union, Except, Intersect
+            //List<int> ints1 = new List<int> { 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+            //List<int> ints2 = new List<int> { 8, 9, 10, 11 };
+
+            //var q85 = ints1.Concat(ints2);
+            //var q86 = ints1.Union(ints2);
+            //var q87 = ints1.Except(ints2);
+            //var q88 = ints1.Intersect(ints2);
+
+            //////var q88 = ints1.Intersect(Comparer)
+            ////var q89 = ints1.IntersectBy(ints2, e => e.Id);
+
+            //foreach (var item in q88)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Zip operator
+            //List<int> nums = new List<int> { 1, 2, 3, 4 };
+            //List<string> names = new List<string> { "A", "B", "C" };
+
+            //var q90 = nums.Zip(names);
+            //var q91 = nums.Zip(names, (num, nam) => new { Num = num, Name = nam });
+
+            //foreach (var item in q91)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Indexed Select, Indexed Where
+            //var q92 = employees.Select((e, i) => new { Employee = e, Index = i });
+            //foreach (var item in q92)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //var q93 = employees.Where((e,i) => e.DeptId == 1 && i < 5);
+            //foreach (var item in q93)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Insert, Update, Delete
+            //// Insert
+            //var emp2 = new Employee
+            //{
+            //    Id = 11,
+            //    Name = "A",
+            //    Salary = 5000,
+            //    Age = 1,
+            //    DeptId = 1,
+            //};
+            //employees.Add(emp2);
+            //foreach (var item in employees)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //// Update
+            //// 1- Catch the Object To Update
+            //var empToUpdate = employees.FirstOrDefault(e => e.Id == 1);
+            //if (empToUpdate == null)
+            //{
+            //    Console.WriteLine("No Element Found");
+            //}
+            //else
+            //{
+            //    // Update the Object
+            //    empToUpdate.Name = "Updated Name";
+            //    empToUpdate.Salary = 10000;
+            //}
+
+            //// Delete
+            //// 1- Catch the Object To Delete
+            //var empToDelete = employees.FirstOrDefault(e => e.Id == 1);
+            //if (empToDelete == null)
+            //{
+            //    Console.WriteLine("No Element Found");
+            //}
+            //else
+            //{
+            //    // Delete the Object
+            //    employees.Remove(empToDelete);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region GroupBy
+            //var q94 = employees.GroupBy(e => e.DeptId);
+            ////foreach (var item in q94)
+            ////{
+            ////    Console.WriteLine(item); //System.Linq.Grouping`2[System.Int32,LINQDemo.Employee]
+            ////}
+
+            //var q95 = from e in employees
+            //          group e by e.DeptId;
+
+            //var q96 = employees.Join(
+            //    departments,
+            //    e => e.DeptId,
+            //    d => d.DeptId,
+            //    (e, d) => new { Employee = e, Department = d.DeptName }
+            //    ).GroupBy(a => a.Department);
+
+            //var q97 = from e in employees
+            //          join d in departments
+            //          on e.DeptId equals d.DeptId
+            //          group e by d.DeptName;
+
+            //var q98 = from e in employees
+            //          join d in departments
+            //          on e.DeptId equals d.DeptId
+            //          group e by d.DeptName into g
+            //          select g;
+
+            //foreach (var item in q98)
+            //{
+            //    Console.WriteLine($"Department Name: {item.Key}");
+            //    foreach (var emp in item)
+            //    {
+            //        Console.WriteLine(emp);
+            //    }
+            //}
+
+            //// IEnumerable<IGrouping<TKey, TSource>>
+            //// [{1, Emp1}, {1, Emp2}, {1, Emp3}, {2, Emp4}, {2, Emp5}]
+            //// [{Key = 1, List<Empolyee>}, {Key = 2, List<Empolyee>}]
+            //// Key => item.Key
+            //// List<Employee> => item
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region GroupBy and Aggregate Functions
+            //var q99 = from e in employees
+            //          join d in departments
+            //          on e.DeptId equals d.DeptId
+            //          group e by d.DeptName into g
+            //          select new
+            //          {
+            //              Department = g.Key,
+            //              TotalSalary = g.Sum(e=>e.Salary),
+            //              MinSalary = g.Min(e => e.Salary),
+            //              MaxSalary = g.Max(e => e.Salary),
+            //              AvgSalary = g.Average(e => e.Salary),
+            //          };
+
+            //var q100 = employees.Join(
+            //    departments,
+            //    e => e.DeptId,
+            //    d => d.DeptId,
+            //    (e, d) => new { Employee = e, Department = d.DeptName }
+            //    )
+            //    .GroupBy(a => a.Department)
+            //    .Select(g => new
+            //    {
+            //        Department = g.Key,
+            //        TotalSalary = g.Sum(e => e.Employee.Salary),
+            //        MinSalary = g.Min(e => e.Employee.Salary),
+            //        MaxSalary = g.Max(e => e.Employee.Salary),
+            //        AvgSalary = g.Average(e => e.Employee.Salary),
+            //    });
+
+            //foreach (var item in q99)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+            /*------------------------------------------------------------------*/
+            #region Mix
+            //var q101 = (from e in employees
+            //            where e.DeptId == 1
+            //            select e).FirstOrDefault();
+            //Console.WriteLine(q101);
             #endregion
             /*------------------------------------------------------------------*/
         }
